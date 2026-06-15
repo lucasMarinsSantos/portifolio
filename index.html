@@ -6,28 +6,49 @@
   <meta name="description" content="Lucas Gabriel Marins dos Santos — Desenvolvedor de Software Multiplataforma">
   <title>Lucas Marins | Dev</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #111110;
-      --surface: #1a1a18;
-      --surface2: #222220;
-      --border: #2e2e2c;
-      --text: #e8e8e4;
-      --muted: #7a7a76;
-      --primary: #3eb8be;
-      --primary-hover: #29a0a6;
+      --bg: #09090b;
+      --surface: #121214;
+      --surface2: #1e1e24;
+      --border: #27272a;
+      --text: #f8fafc;
+      --muted: #a1a1aa;
+      --primary: #0ea5e9;
+      --primary-hover: #38bdf8;
+      --accent: #8b5cf6;
+      --glow: rgba(14, 165, 233, 0.3);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 68px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 68px; overflow-x: hidden; }
 
     body {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Outfit', 'DM Sans', sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+    
+    .bg-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      z-index: -1;
+      opacity: 0.4;
+      animation: float 10s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    .blob-1 { top: -100px; left: -100px; width: 500px; height: 500px; background: var(--primary); }
+    .blob-2 { top: 40%; right: -200px; width: 600px; height: 600px; background: var(--accent); animation-delay: -5s; }
+    
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(50px) scale(1.1); }
     }
 
     a { transition: color 0.2s; }
@@ -122,19 +143,31 @@
       text-decoration: none;
       border: none;
       cursor: pointer;
-      transition: all 0.18s;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      backdrop-filter: blur(8px);
     }
 
-    .btn-primary { background: var(--primary); color: #111; }
-    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-primary { 
+      background: linear-gradient(135deg, var(--primary), var(--accent)); 
+      color: #fff; 
+      box-shadow: 0 4px 15px var(--glow);
+    }
+    .btn-primary:hover { 
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5); 
+      transform: translateY(-2px) scale(1.02); 
+    }
 
     .btn-outline {
-      background: transparent;
+      background: rgba(255, 255, 255, 0.03);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .btn-outline:hover { border-color: var(--muted); }
+    .btn-outline:hover { 
+      border-color: var(--primary);
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-2px);
+    }
 
     /* ── Hero ── */
     #hero {
@@ -209,9 +242,9 @@
 
     .photo-box {
       aspect-ratio: 5/5;
-      border-radius: 14px;
-      background: var(--surface2);
-      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: rgba(30, 30, 36, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -220,10 +253,21 @@
       color: var(--muted);
       max-width: 100%;
       max-height: 100%;
-      filter: brightness(0.75); 
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 20px var(--glow);
+      position: relative;
     }
-
-    .photo-box svg { opacity: 0.25; }
+    
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .photo-box:hover img {
+      transform: scale(1.05);
+    }
 
     .about-text p {
       color: var(--muted);
@@ -262,16 +306,18 @@
     }
 
     .skill-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.1rem;
-      transition: border-color 0.2s, transform 0.2s;
+      background: rgba(30, 30, 36, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
     .skill-card:hover {
-      border-color: rgba(62, 184, 190, 0.4);
-      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 20px var(--glow);
     }
 
     .skill-header {
@@ -338,19 +384,21 @@
     }
 
     .project-card {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.4rem;
+      background: rgba(30, 30, 36, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 1.75rem;
       cursor: pointer;
-      transition: border-color 0.18s, transform 0.18s;
       position: relative;
-      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      display: flex; flex-direction: column;
     }
 
     .project-card:hover {
-      border-color: rgba(62, 184, 190, 0.4);
-      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 20px var(--glow);
     }
 
     .project-card.wide { grid-column: span 2; }
@@ -697,6 +745,8 @@
   </style>
 </head>
 <body>
+<div class="bg-blob blob-1"></div>
+<div class="bg-blob blob-2"></div>
 
 <nav>
   <a href="#hero" class="logo">Lucas <span>Marins</span></a>
@@ -705,6 +755,7 @@
     <li><a href="#skills">Habilidades</a></li>
     <li><a href="#projects">Projetos</a></li>
     <li><a href="#experience">Experiência</a></li>
+    <li><a href="#certifications">Certificações</a></li>
     <li><a href="#contact">Contato</a></li>
   </ul>
 </nav>
@@ -731,23 +782,24 @@
       <h2>Desenvolvedor movido por curiosidade</h2>
       <div class="about-grid">
         <div class="photo-box">
-          <img src=".\fotoperfil.jpg" alt="Foto de perfil" class="photo-box";>
+          <img src="fotoperfil.jpg" alt="Foto de perfil">
         </div>
         <div class="about-text">
           <p>
-            <br>
             Tenho 24 anos e moro em São José dos Campos - SP.<br>
-            Estou atualente no ensino superior, cursando Desenvolvimento de Software Multiplataforma na FATEC Prof. Jessen Vidal, onde aprendo a criar aplicações
-            para web, mobile e desktop.
+            Estou atualmente no ensino superior, cursando Desenvolvimento de Software Multiplataforma na FATEC Prof. Jessen Vidal.
           </p>
           <p>
-            Tive experiências nas áreas de atendimento ao cliente, instalação de
-            equipamentos e manutenção técnica, o que me ensinou a trabalhar sob pressão, me
-            comunicar bem e resolver problemas com calma.
+            <strong>Objetivos Acadêmicos e Profissionais:</strong> Meu objetivo é me tornar um desenvolvedor full-stack de excelência, criando soluções eficientes e inovadoras para problemas reais e agregando valor aos times onde atuarei.
           </p>
           <p>
-            Sou formado técnico em informática pela ETEC e tenho referência elogiosa e honra ao
-            mérito pelo Exército Brasileiro. Meu objetivo agora é me tornar desenvolvedor full-stack.
+            <strong>Áreas de Interesse:</strong> Desenvolvimento Web (Front-end e Back-end), Arquitetura de Software e Inteligência Artificial.
+          </p>
+          <p>
+            Minhas experiências anteriores em atendimento ao cliente e suporte técnico me ensinaram a trabalhar sob pressão, a me comunicar bem e a resolver problemas de forma eficaz, habilidades essenciais na área de TI.
+          </p>
+          <p>
+            Sou formado técnico em informática pela ETEC e tenho referência elogiosa e honra ao mérito pelo Exército Brasileiro.
           </p>
         </div>
       </div>
@@ -758,9 +810,13 @@
   <section id="skills">
     <div class="container">
       <p class="section-tag">Habilidades</p>
-      <h2>Stack &amp; Ferramentas</h2>
-      <p class="subtitle">Tecnologias que estou estudando e usando nos meus projetos.</p>
+      <h2>Competências Técnicas (Hard Skills)</h2>
+      <p class="subtitle">Linguagens, frameworks, bancos de dados e ferramentas que domino e estudo.</p>
       <div class="skills-grid" id="skills-grid"></div>
+
+      <h2 style="margin-top: 3rem;">Competências Comportamentais (Soft Skills)</h2>
+      <p class="subtitle">Habilidades interpessoais e de gestão que aplico no dia a dia.</p>
+      <div class="skills-grid" id="soft-skills-grid"></div>
     </div>
   </section>
 
@@ -793,6 +849,36 @@
       <p class="section-tag">Formação</p>
       <h2>Educação</h2>
       <div class="edu-grid" id="edu-grid"></div>
+    </div>
+  </section>
+
+  <!-- Documentos e Trabalhos Acadêmicos -->
+  <section id="academic-works">
+    <div class="container">
+      <p class="section-tag">Acadêmico</p>
+      <h2>Trabalhos Acadêmicos / Artigos</h2>
+      <p class="subtitle">Artigos, TCC e pesquisas desenvolvidas.</p>
+      <div class="edu-grid" id="academic-works-grid"></div>
+    </div>
+  </section>
+
+  <!-- Certificados -->
+  <section id="certifications" class="bg-alt">
+    <div class="container">
+      <p class="section-tag">Certificações</p>
+      <h2>Certificações</h2>
+      <p class="subtitle">Conhecimentos adicionais adquiridos ao longo da trajetória.</p>
+      <div class="edu-grid" id="certs-grid"></div>
+    </div>
+  </section>
+
+  <!-- Eventos -->
+  <section id="events">
+    <div class="container">
+      <p class="section-tag">Extracurricular</p>
+      <h2>Atividades Extracurriculares</h2>
+      <p class="subtitle">Participação em hackathons, workshops e competições.</p>
+      <div class="timeline" id="events-grid"></div>
     </div>
   </section>
 
@@ -897,39 +983,110 @@ const SKILLS = [
   }
 ];
 
+const SOFT_SKILLS = [
+  {
+    name: "Trabalho em Equipe",
+    icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
+    tags: ["Colaboração", "Empatia", "Pair Programming"]
+  },
+  {
+    name: "Organização",
+    icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>`,
+    tags: ["Gestão de Tempo", "Priorização", "Metodologia Ágil"]
+  },
+  {
+    name: "Resolução de Problemas",
+    icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`,
+    tags: ["Pensamento Crítico", "Análise", "Depuração"]
+  },
+  {
+    name: "Comunicação",
+    icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>`,
+    tags: ["Clareza", "Escuta Ativa", "Feedback"]
+  }
+];
+
 const PROJECTS = [
   {
     id: 1,
     cat: "Acadêmico",
     catClass: "academic",
-    title: "Projetos em breve",
-    desc: "Ainda estou construindo meus primeiros projetos reais. Em breve terei algo pra mostrar aqui!",
-    full: "Estou no início da graduação na FATEC e trabalhando nos primeiros projetos do curso. Assim que tiver algo publicável, coloco aqui com o link do GitHub.",
-    tech: [],
-    wide: true,
-    github: null
+    title: "Projeto API - 1º Semestre (Draco Imperium)",
+    desc: "Desenvolvimento de uma aplicação web integrada para o 1º semestre da FATEC.",
+    problem: "Dificuldade na gestão de dados e processos manuais do cliente parceiro.",
+    objective: "Criar uma solução tecnológica abordando fundamentos de programação e modelagem de dados.",
+    solution: "Implementação de um sistema web responsivo gerenciando requisições e persistência de dados.",
+    methodology: "Scrum e Metodologias Ágeis",
+    challenges: "Trabalho em equipe, versionamento via Git e primeiro contato com Scrum.",
+    results: "Entrega do MVP funcional para o cliente parceiro.",
+    tech: ["Python", "HTML5", "CSS3", "JavaScript"],
+    wide: false,
+    github: "https://github.com/Draco-Imperium/API_FATEC1",
+    image: null
   },
   {
     id: 2,
-    cat: "Pessoal",
-    catClass: "personal",
-    title: "Em desenvolvimento",
-    desc: "Projeto pessoal em andamento.",
-    full: "Em desenvolvimento.",
-    tech: [],
+    cat: "Acadêmico",
+    catClass: "academic",
+    title: "Projeto API - 2º Semestre (CodeX)",
+    desc: "Aplicação focada em estrutura de dados e persistência avançada para o 2º semestre de DSM.",
+    problem: "Lentidão e falta de integridade na manipulação de grandes volumes de dados corporativos.",
+    objective: "Desenvolver um software em Java para resolver o desafio real proposto pelo cliente parceiro.",
+    solution: "Criação de uma aplicação desktop robusta consumindo um banco de dados relacional complexo.",
+    methodology: "Scrum",
+    challenges: "Integração visual com o banco de dados SQL e modelagem relacional.",
+    results: "Sistema com gestão eficiente de dados e alta performance de consulta.",
+    tech: ["Java", "SQL"],
     wide: false,
-    github: null
+    github: "https://github.com/CodexDSM/CodeX",
+    image: null
   },
   {
     id: 3,
     cat: "Acadêmico",
     catClass: "academic",
-    title: "Em desenvolvimento",
-    desc: "Projeto acadêmico em andamento.",
-    full: "Em desenvolvimento.",
-    tech: [],
-    wide: false,
-    github: null
+    title: "🌟 Destaque: API - 3º Semestre (Team Chronos)",
+    desc: "Desenvolvimento de uma Aplicação Web Completa Full Stack para o 3º semestre de DSM (2026).",
+    problem: "Falta de escalabilidade e interface desatualizada no gerenciamento de recursos corporativos.",
+    objective: "Construir um sistema escalável com back-end em Java/Spring Boot e front-end reativo com TypeScript.",
+    solution: "Arquitetura RESTful no backend combinada com uma interface web moderna, garantindo fluidez e controle de acesso robusto.",
+    methodology: "Scrum (Sprints ágeis), CI/CD e Code Review constante.",
+    challenges: "Gerenciamento de autenticação, deploy com Docker e modelagem em PostgreSQL.",
+    results: "Aplicação de nível corporativo entregue com sucesso, atingindo altíssima aprovação na avaliação da banca e cliente parceiro.",
+    tech: ["Java", "Spring Boot", "TypeScript", "PostgreSQL", "Docker"],
+    wide: true,
+    github: "https://github.com/Team-Chronos/API-DSM-3SEMESTRE-2026",
+    image: null
+  }
+];
+
+const ACADEMIC_WORKS = [
+  {
+    icon: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>`,
+    degree: "Título do TCC/Projeto Aplicado (Em Breve)",
+    institution: "Relatório Técnico",
+    period: "2024",
+    status: "Em desenvolvimento"
+  }
+];
+
+const CERTS = [
+  {
+    icon: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>`,
+    degree: "Curso Complementar (Exemplo)",
+    institution: "Udemy / Coursera",
+    period: "2024",
+    link: "#",
+    status: null
+  }
+];
+
+const EVENTS = [
+  {
+    period: "2024",
+    role: "Participante - Hackathon/Maratona (Em Breve)",
+    company: "Nome do Evento",
+    desc: "Competição voltada para desenvolvimento de soluções inovadoras. Espaço reservado para futuras participações."
   }
 ];
 
@@ -1011,6 +1168,16 @@ document.getElementById('skills-grid').innerHTML = SKILLS.map(s => `
   </div>
 `).join('');
 
+document.getElementById('soft-skills-grid').innerHTML = SOFT_SKILLS.map(s => `
+  <div class="skill-card">
+    <div class="skill-header">
+      <div class="skill-icon">${s.icon}</div>
+      <span class="skill-name">${s.name}</span>
+    </div>
+    <div class="tags">${s.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+  </div>
+`).join('');
+
 function renderProjects(filter = 'all') {
   document.getElementById('projects-grid').innerHTML = PROJECTS.map(p => {
     if (filter !== 'all' && p.cat !== filter) return '';
@@ -1055,13 +1222,64 @@ document.getElementById('edu-grid').innerHTML = EDUCATION.map(e => `
   </div>
 `).join('');
 
+document.getElementById('academic-works-grid').innerHTML = ACADEMIC_WORKS.map(e => `
+  <div class="edu-card">
+    <div class="edu-icon">${e.icon}</div>
+    <p class="edu-degree">${e.degree}</p>
+    <p class="edu-institution">${e.institution}</p>
+    <p class="edu-period">${e.period}</p>
+    ${e.status ? `<span class="badge">${e.status}</span>` : ''}
+  </div>
+`).join('');
+
+document.getElementById('certs-grid').innerHTML = CERTS.map(e => `
+  <div class="edu-card">
+    <div class="edu-icon">${e.icon}</div>
+    <p class="edu-degree">${e.degree}</p>
+    <p class="edu-institution">${e.institution}</p>
+    <p class="edu-period">${e.period}</p>
+    ${e.status ? `<span class="badge">${e.status}</span>` : ''}
+    ${e.link ? `<div style="margin-top: 0.75rem;"><a href="${e.link}" target="_blank" style="font-size: 0.75rem; color: var(--primary); text-decoration: none; font-weight: 600; padding: 0.3rem 0; display: inline-flex; align-items: center; gap: 4px;">Ver Certificado <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a></div>` : ''}
+  </div>
+`).join('');
+
+document.getElementById('events-grid').innerHTML = EVENTS.map(e => `
+  <div class="tl-item">
+    <p class="tl-period">${e.period}</p>
+    <h3 class="tl-role">${e.role}</h3>
+    <p class="tl-company">${e.company}</p>
+    <p class="tl-desc">${e.desc}</p>
+  </div>
+`).join('');
+
 function openModal(id) {
   const p = PROJECTS.find(x => x.id === id);
   document.getElementById('m-cat').textContent = p.cat;
   document.getElementById('m-title').textContent = p.title;
-  document.getElementById('m-desc').textContent = p.full;
+
+  let details = "";
+  if (p.desc) details += `<strong>Descrição:</strong> ${p.desc}<br><br>`;
+  if (p.problem) details += `<strong>Problema Identificado:</strong> ${p.problem}<br><br>`;
+  if (p.solution) details += `<strong>Solução Aplicada:</strong> ${p.solution}<br><br>`;
+  if (p.tech) {
+    details += `<strong>Tecnologias Utilizadas:</strong><br><div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.5rem; margin-bottom:1.5rem;">` + p.tech.map(t => `<span class="badge" style="background:rgba(14, 165, 233, 0.2); color:var(--primary); padding:0.3rem 0.8rem; border-radius:999px; font-size:0.75rem; font-weight:bold; border: 1px solid rgba(14, 165, 233, 0.4);">${t}</span>`).join('') + `</div>`;
+  }
+  if (p.methodology) details += `<strong>Metodologia Aplicada:</strong> ${p.methodology}<br><br>`;
+  if (p.challenges) details += `<strong>Desafios Técnicos:</strong> ${p.challenges}<br><br>`;
+  if (p.results) details += `<strong>Resultados Obtidos:</strong> ${p.results}<br><br>`;
+  
+  if (details === "") {
+    details = p.full || p.desc;
+  }
+
+  if (p.image) {
+    document.getElementById('m-desc').innerHTML = `<img src="${p.image}" alt="Demonstração do projeto" style="width: 100%; border-radius: 8px; margin-bottom: 1.5rem; border: 1px solid var(--border);">` + details;
+  } else {
+    document.getElementById('m-desc').innerHTML = details;
+  }
+  
   document.getElementById('m-links').innerHTML = p.github
-    ? `<a href="${p.github}" target="_blank" class="btn btn-outline">GitHub</a>`
+    ? `<a href="${p.github}" target="_blank" class="btn btn-outline">Ver Repositório (GitHub)</a>`
     : '';
   document.getElementById('modal-bg').classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -1078,15 +1296,6 @@ document.getElementById('modal-bg').addEventListener('click', e => {
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeModal();
-});
-
-document.getElementById('contact-form').addEventListener('submit', e => {
-  e.preventDefault();
-  const ok = document.getElementById('form-ok');
-  ok.style.display = 'block';
-  ok.textContent = '✓ Mensagem enviada! Obrigado pelo contato.';
-  e.target.reset();
-  setTimeout(() => ok.style.display = 'none', 4000);
 });
 
 renderProjects();
