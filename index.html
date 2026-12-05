@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lucas Marins | Sistemas embarcados e back-end</title>
+    <title>Lucas Marins | Firmware, embarcados e eletrônica</title>
     <meta
       name="description"
-      content="Portfólio de Lucas Marins: sistemas embarcados e back-end. Estagiário na Tecsus e estudante da FATEC em São José dos Campos."
+      content="Portfólio de Lucas Marins: firmware em C e C++ e eletrônica. Estagiário na Tecsus e estudante da FATEC em São José dos Campos."
     />
     <link
       rel="canonical"
@@ -15,11 +15,11 @@
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="Lucas Marins | Sistemas embarcados e back-end"
+      content="Lucas Marins | Firmware, embarcados e eletrônica"
     />
     <meta
       property="og:description"
-      content="Projetos com ESP32, Arduino, Raspberry Pi, APIs e bancos de dados."
+      content="Firmware em C e C++, STM32, ESP32, LoRaWAN, Sigfox, NB-IoT e os projetos que fiz."
     />
     <meta
       property="og:url"
@@ -262,9 +262,9 @@
       }
       .sheet div {
         display: grid;
-        grid-template-columns: 6.5rem 1fr;
+        grid-template-columns: 5.8rem 1fr;
         gap: 0.75rem;
-        padding: 0.85rem 1.1rem;
+        padding: 0.65rem 1.1rem;
         border-bottom: 1px solid var(--line);
       }
       .sheet div:last-child {
@@ -453,6 +453,11 @@
         border-radius: 10px;
         padding: 1.2rem;
       }
+      .intro {
+        color: var(--muted);
+        max-width: 62ch;
+        margin-bottom: 1.5rem;
+      }
       .contact {
         list-style: none;
         display: grid;
@@ -567,6 +572,14 @@
           font-size: 1rem;
         }
       }
+      @media (max-width: 480px) {
+        .hero .btn {
+          flex: 1;
+          justify-content: center;
+          padding: 0 0.6rem;
+          white-space: nowrap;
+        }
+      }
       @media (max-width: 680px) {
         .projects,
         .contact {
@@ -671,12 +684,18 @@
     <main id="conteudo">
       <div class="wrap hero">
         <div>
-          <p class="kicker">Sistemas embarcados e back-end</p>
+          <p class="kicker">Firmware, embarcados e eletrônica</p>
           <h1>Lucas Gabriel Marins dos Santos</h1>
           <p class="lead">
-            Sou estagiário na Tecsus, em São José dos Campos, onde trabalho com
-            C, C++, hardware e eletrônica. Estudo Desenvolvimento de Software
-            Multiplataforma na FATEC e me formo no fim de 2027.
+            Sou estagiário na
+            <a
+              href="https://tecsus.com.br"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Tecsus</a
+            >, em São José dos Campos. Escrevo firmware em C e C++ para produto
+            da empresa e cuido da bancada, do teste à solda. Também faço
+            back-end e me formo na FATEC no fim de 2027.
           </p>
           <div class="btns">
             <a class="btn primary" href="#projects">Ver projetos</a>
@@ -698,23 +717,39 @@
         <dl class="sheet">
           <div>
             <dt>agora</dt>
-            <dd>Estágio na Tecsus (PIT)</dd>
-          </div>
-          <div>
-            <dt>foco</dt>
-            <dd>Eletrônica, firmware e APIs</dd>
+            <dd>
+              Estagiário na
+              <a
+                href="https://tecsus.com.br"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Tecsus</a
+              >
+            </dd>
           </div>
           <div>
             <dt>firmware</dt>
-            <dd>C, C++, ESP32, Arduino</dd>
+            <dd>C, C++, STM32, ESP32, Arduino</dd>
+          </div>
+          <div>
+            <dt>rádio</dt>
+            <dd>LoRa, LoRaWAN, Sigfox, NB-IoT</dd>
+          </div>
+          <div>
+            <dt>bancada</dt>
+            <dd>Depuração, solda e montagem</dd>
+          </div>
+          <div>
+            <dt>estudando</dt>
+            <dd>Eletrônica por conta própria, esquemático e PCB</dd>
           </div>
           <div>
             <dt>servidor</dt>
-            <dd>Node.js, Python, Java</dd>
+            <dd>Node.js, Python, Java, Express, Next.js, Flask, Spring Boot</dd>
           </div>
           <div>
             <dt>dados</dt>
-            <dd>PostgreSQL, MySQL, Redis</dd>
+            <dd>PostgreSQL, MySQL, Redis, MongoDB, Neo4j, Cassandra</dd>
           </div>
           <div>
             <dt>local</dt>
@@ -741,17 +776,21 @@
           <h2>Sobre mim</h2>
           <div class="prose">
             <p>
-              Tenho <span id="idade">24</span> anos e moro em São José dos Campos. Quero seguir em
-              sistemas embarcados e back-end.
+              Descobri os sistemas embarcados no estágio na Tecsus, e é neles
+              que quero seguir. Hoje divido o tempo entre o código em C e C++ e
+              a bancada. Estudo eletrônica por conta própria, uso no trabalho o
+              que aprendo e estou aprendendo a desenhar esquemático e PCB.
             </p>
             <p>
-              Antes de entrar na área trabalhei com atendimento ao cliente e
-              suporte técnico. Foi onde aprendi a trabalhar sob pressão, me
-              comunicar bem e resolver problema sem enrolar.
+              Moro em São José dos Campos. O back-end é meu segundo apoio: nos
+              projetos da FATEC fiz APIs, bancos de dados e a comunicação entre
+              o dispositivo e o servidor.
             </p>
             <p>
-              Sou técnico em informática pela ETEC e tenho referência elogiosa e
-              honra ao mérito pelo Exército Brasileiro.
+              Antes disso trabalhei com atendimento ao cliente e suporte
+              técnico, onde aprendi a trabalhar sob pressão e a resolver
+              problema sem enrolar. Sou técnico em informática pela ETEC e tenho
+              referência elogiosa e honra ao mérito pelo Exército Brasileiro.
             </p>
           </div>
         </div>
@@ -788,6 +827,10 @@
       <section id="contact">
         <div class="wrap">
           <h2>Contato</h2>
+          <p class="intro">
+            Quer falar sobre sistemas embarcados ou um trabalho pontual de
+            firmware e eletrônica? Me chama por aqui.
+          </p>
           <ul class="contact">
             <li>
               <a href="mailto:lucasmarins2024@gmail.com"
@@ -851,17 +894,30 @@
     <script>
       const SKILLS = [
         {
-          name: "Embarcados e hardware",
+          name: "Embarcados e firmware",
           tags: [
             "C",
             "C++",
-            "Eletrônica",
+            "Firmware",
+            "STM32",
             "ESP32",
             "Arduino",
             "Raspberry Pi",
-            "MQTT",
             "PlatformIO",
           ],
+        },
+        {
+          name: "Eletrônica e bancada",
+          tags: [
+            "Eletrônica",
+            "Depuração de placas",
+            "Solda e montagem",
+            "Esquemático e PCB (aprendendo)",
+          ],
+        },
+        {
+          name: "Comunicação IoT",
+          tags: ["LoRa", "LoRaWAN", "Sigfox", "NB-IoT", "MQTT"],
         },
         {
           name: "Back-end",
@@ -933,7 +989,7 @@
           cat: "Acadêmico",
           areas: ["Embarcados", "Back-end", "Web"],
           title: "API 4º Semestre: Vulture / Estação meteorológica IoT",
-          desc: "Estação meteorológica de baixo custo com ESP32 que envia leituras por MQTT para uma plataforma web de monitoramento agrícola.",
+          desc: "Estação meteorológica de baixo custo para a agricultura: o ESP32 lê os sensores e manda os dados por MQTT para uma plataforma web.",
           image: "img/vulture.webp",
           alt: "Diagrama de arquitetura: estação, MQTT, serviços em Python, PostgreSQL, API em Node.js e front em Next.js",
           sections: [
@@ -947,11 +1003,15 @@
             },
             {
               label: "Minhas contribuições",
-              text: "Fui quem mais fez commits no projeto. Escrevi o firmware do datalogger (leitura do DHT22 e de pulsos, fila de envio quando o MQTT cai e buzzer de falhas), o motor de regras de alertas, o cadastro de estações, migrations do banco, telas do front-end, testes e pipelines de CI.",
+              text: "Fui quem mais fez commits no projeto. Escrevi o firmware do datalogger (leitura do DHT22 e de pulsos, fila de envio para quando o MQTT cai e buzzer de falhas) e, no servidor, o motor de alertas, o cadastro de estações, migrations, telas, testes e pipelines de CI.",
             },
             {
               label: "Metodologia",
               text: "Scrum com três sprints, de setembro a novembro de 2026.",
+            },
+            {
+              label: "Resultados",
+              text: "Aprovado pela banca e pelo cliente.",
             },
           ],
           tech: [
@@ -981,7 +1041,7 @@
           cat: "Acadêmico",
           areas: ["Embarcados", "Back-end"],
           title: "Torre Sentinela: radar com Arduino e Raspberry Pi",
-          desc: "Radar de segurança que mapeia o ambiente, confirma o alvo, aciona laser e alarme e mostra tudo em um painel web.",
+          desc: "Radar de segurança com Arduino: mapeia o ambiente, confirma o alvo, aciona laser e alarme e mostra tudo num painel web.",
           image: "img/torre-sentinela.webp",
           alt: "Painel web da Torre Sentinela com o radar e um alvo travado",
           sections: [
@@ -991,7 +1051,7 @@
             },
             {
               label: "Minhas contribuições",
-              text: "Fiquei com a maior parte do desenvolvimento do projeto.",
+              text: "Escrevi o código do Arduino e fiz a montagem eletrônica.",
             },
             {
               label: "Desafios técnicos",
@@ -1025,7 +1085,7 @@
             },
             {
               label: "Minhas contribuições",
-              text: "Serviço de gestão de projetos, ajustes no front-end, modelagem e separação dos bancos, testes, correção de bugs nos microsserviços, redução do tempo de resposta e cache com Redis.",
+              text: "Cuidei do serviço de gestão de projetos, modelei e separei os bancos, coloquei cache com Redis para reduzir o tempo de resposta, escrevi testes, corrigi bugs nos microsserviços e ajustei o front-end.",
             },
             {
               label: "Metodologia",
@@ -1098,6 +1158,10 @@
               text: "Projeto da disciplina de Dispositivos Móveis, feito em React Native com módulos nativos em Kotlin. As senhas só são decifradas no celular.",
             },
             {
+              label: "Minha parte",
+              text: "Projeto individual: fiz o app, o servidor de sincronização e a extensão de navegador.",
+            },
+            {
               label: "Funcionalidades",
               text: "Cofre em SQLCipher com a chave protegida pelo Android Keystore, preenchimento automático com verificação contra phishing, servidor de sincronização próprio, extensão para Chrome, Edge e Firefox, chave física FIDO U2F e registro de auditoria assinado.",
             },
@@ -1136,7 +1200,7 @@
             },
             {
               label: "Minhas contribuições",
-              text: "Fui quem mais fez commits no time. Estrutura inicial da API e do banco, login com JWT e acesso por perfil, clientes, colaboradores, agregados, cotações de frete e faturamento com exportação em CSV e PDF.",
+              text: "Fui quem mais fez commits no time. Montei a estrutura inicial da API e do banco e fiz o login com JWT e acesso por perfil, os cadastros de clientes, colaboradores e agregados, as cotações de frete e o faturamento com exportação em CSV e PDF.",
             },
             { label: "Metodologia", text: "Scrum com três sprints." },
           ],
@@ -1174,7 +1238,7 @@
             },
             {
               label: "Minhas contribuições",
-              text: "Fui quem mais fez commits no time. Cabeçalho e rodapé, página de gráficos, perfil do vereador, rotas em Flask e responsividade.",
+              text: "Fui quem mais fez commits no time. Fiz o cabeçalho e o rodapé, a página de gráficos, o perfil do vereador, rotas em Flask e a responsividade.",
             },
             {
               label: "Metodologia",
@@ -1200,7 +1264,7 @@
           sections: [
             {
               label: "Visão geral",
-              text: "Projeto pessoal para administrar uma pizzaria do pedido até a entrega.",
+              text: "Projeto pessoal para cuidar de uma pizzaria do pedido até a entrega.",
             },
             {
               label: "Funcionalidades",
@@ -1229,33 +1293,34 @@
       const EXPERIENCE = [
         {
           period: "Jul 2026 até hoje",
-          role: "Estagiário",
-          company: "Tecsus, PIT, São José dos Campos, SP",
-          desc: "Sistemas embarcados em C e C++, engenharia de hardware e eletrônica, que é o meu foco lá.",
+          role: "Estagiário em sistemas embarcados",
+          company:
+            '<a href="https://tecsus.com.br" target="_blank" rel="noopener noreferrer">Tecsus</a>, Parque Tecnológico de São José dos Campos, SP',
+          desc: "Desenvolvo firmware em C e C++ para produto da empresa, testo e depuro placas, soldo e monto. Estudo eletrônica por conta própria, aplico no trabalho e estou aprendendo esquemático e PCB.",
         },
         {
           period: "Set 2023 a Jun 2025",
           role: "Motorista de aplicativo",
           company: "Autônomo, São José dos Campos, SP",
-          desc: "Atendimento ao cliente e gestão da própria rotina e horários.",
+          desc: "Atendimento ao público e gestão da própria rotina.",
         },
         {
           period: "Ago 2022 a Ago 2023",
           role: "Técnico em manutenção de impressoras",
           company: "RJET Impressoras, São José dos Campos, SP",
-          desc: "Manutenção preventiva e corretiva, organização de estoque e atendimento a clientes.",
+          desc: "Manutenção preventiva e corretiva de impressoras.",
         },
         {
           period: "Dez 2021 a Jun 2022",
           role: "Atendente e instalador de câmeras e alarmes",
           company: "Omega Monitoramento, Cruzeiro, SP",
-          desc: "Instalação de câmeras e alarmes, atendimento e sistemas de monitoramento.",
+          desc: "Instalação de câmeras e alarmes.",
         },
         {
           period: "Dez 2020 a Mai 2021",
           role: "Atendimento geral",
           company: "Unity Fibra Telecomunicações, Cruzeiro, SP",
-          desc: "Atendimento ao cliente, controle de planilhas e sistemas de telecom.",
+          desc: "Atendimento ao cliente.",
         },
       ];
 
@@ -1310,10 +1375,6 @@
 
       const $ = (id) => document.getElementById(id);
 
-      // idade a partir de 29/12/2001
-      const hoje = new Date();
-      const fezAniversario = hoje.getMonth() === 11 && hoje.getDate() >= 29;
-      $("idade").textContent = hoje.getFullYear() - 2001 - (fezAniversario ? 0 : 1);
       const tagList = (tags) =>
         `<ul class="tags">${tags.map((t) => `<li>${t}</li>`).join("")}</ul>`;
       const timelineItem = (e) => `
