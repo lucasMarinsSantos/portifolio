@@ -19,7 +19,7 @@
     />
     <meta
       property="og:description"
-      content="Firmware em C e C++, STM32, ESP32, LoRaWAN, Sigfox, NB-IoT e os projetos que fiz."
+      content="Firmware em C e C++ para STM32 e ESP32, LoRa/LoRaWAN, Sigfox, NB-IoT e os projetos que fiz."
     />
     <meta
       property="og:url"
@@ -729,11 +729,11 @@
           </div>
           <div>
             <dt>firmware</dt>
-            <dd>C, C++, STM32, ESP32, Arduino</dd>
+            <dd>C e C++ em STM32, ESP32 e Arduino</dd>
           </div>
           <div>
-            <dt>rádio</dt>
-            <dd>LoRa, LoRaWAN, Sigfox, NB-IoT</dd>
+            <dt>LPWAN</dt>
+            <dd>LoRa/LoRaWAN, Sigfox, NB-IoT</dd>
           </div>
           <div>
             <dt>bancada</dt>
@@ -745,7 +745,9 @@
           </div>
           <div>
             <dt>servidor</dt>
-            <dd>Node.js, Python, Java, Express, Next.js, Flask, Spring Boot</dd>
+            <dd>
+              Node.js (Express, Fastify), Python (Flask), Java (Spring Boot)
+            </dd>
           </div>
           <div>
             <dt>dados</dt>
@@ -782,7 +784,7 @@
               que aprendo e estou aprendendo a desenhar esquemático e PCB.
             </p>
             <p>
-              Moro em São José dos Campos. O back-end é meu segundo apoio: nos
+              Moro em São José dos Campos. O back-end é meu segundo foco: nos
               projetos da FATEC fiz APIs, bancos de dados e a comunicação entre
               o dispositivo e o servidor.
             </p>
@@ -898,7 +900,6 @@
           tags: [
             "C",
             "C++",
-            "Firmware",
             "STM32",
             "ESP32",
             "Arduino",
@@ -917,19 +918,19 @@
         },
         {
           name: "Comunicação IoT",
-          tags: ["LoRa", "LoRaWAN", "Sigfox", "NB-IoT", "MQTT"],
+          tags: ["LoRa/LoRaWAN", "Sigfox", "NB-IoT", "MQTT"],
         },
         {
           name: "Back-end",
           tags: [
-            "Node.js",
             "TypeScript",
             "Python",
             "Java",
-            "Spring Boot",
-            "Fastify",
+            "Node.js",
             "Express",
+            "Fastify",
             "Flask",
+            "Spring Boot",
           ],
         },
         {
@@ -947,13 +948,13 @@
         {
           name: "Front-end e mobile",
           tags: [
-            "React",
-            "Next.js",
-            "React Native",
-            "Kotlin",
             "HTML",
             "CSS",
             "JavaScript",
+            "Kotlin",
+            "React",
+            "Next.js",
+            "React Native",
             "Tailwind CSS",
             "Bootstrap",
           ],
@@ -1003,7 +1004,7 @@
             },
             {
               label: "Minhas contribuições",
-              text: "Fui quem mais fez commits no projeto. Escrevi o firmware do datalogger (leitura do DHT22 e de pulsos, fila de envio para quando o MQTT cai e buzzer de falhas) e, no servidor, o motor de alertas, o cadastro de estações, migrations, telas, testes e pipelines de CI.",
+              text: "Fui quem mais fez commits no projeto. Escrevi o firmware do datalogger (leitura do DHT22 e de pulsos, fila de envio para quando o MQTT cai e buzzer de falhas). No back-end, fiz o registro de falhas e de estações sem comunicação, a calibração e os limites dos sensores, estatísticas e previsão do tempo, além de telas, migrations, testes e pipelines de CI.",
             },
             {
               label: "Metodologia",
@@ -1085,11 +1086,11 @@
             },
             {
               label: "Minhas contribuições",
-              text: "Cuidei do serviço de gestão de projetos, modelei e separei os bancos, coloquei cache com Redis para reduzir o tempo de resposta, escrevi testes, corrigi bugs nos microsserviços e ajustei o front-end.",
+              text: "Cuidei do serviço de gestão de projetos, modelei o banco, coloquei cache com Redis para reduzir o tempo de resposta, escrevi testes, corrigi bugs nos microsserviços e ajustei o front-end.",
             },
             {
               label: "Metodologia",
-              text: "Scrum, CI/CD, code review e Docker.",
+              text: "Scrum e code review, com Docker.",
             },
             {
               label: "Resultados",
@@ -1125,7 +1126,7 @@
             },
             {
               title: "Modelagem de banco",
-              desc: "Separar os bancos exigiu pensar nas fronteiras de cada domínio desde o início.",
+              desc: "Modelar o banco exigiu pensar nas fronteiras de cada domínio desde o início.",
             },
           ],
           tech: [
@@ -1155,7 +1156,7 @@
           sections: [
             {
               label: "Visão geral",
-              text: "Projeto da disciplina de Dispositivos Móveis, feito em React Native com módulos nativos em Kotlin. As senhas só são decifradas no celular.",
+              text: "Projeto da disciplina de Dispositivos Móveis, feito em React Native com módulos nativos em Kotlin. O cofre só é decifrado no celular: o servidor recebe apenas dados cifrados e a extensão pede uma senha por vez.",
             },
             {
               label: "Minha parte",
@@ -1200,7 +1201,7 @@
             },
             {
               label: "Minhas contribuições",
-              text: "Fui quem mais fez commits no time. Montei a estrutura inicial da API e do banco e fiz o login com JWT e acesso por perfil, os cadastros de clientes, colaboradores e agregados, as cotações de frete e o faturamento com exportação em CSV e PDF.",
+              text: "Montei a estrutura inicial da API e do banco e fiz o login com JWT e acesso por perfil, os cadastros de clientes, colaboradores e agregados, as cotações de frete e o faturamento com exportação em CSV e PDF.",
             },
             { label: "Metodologia", text: "Scrum com três sprints." },
           ],
@@ -1332,7 +1333,7 @@
         },
         {
           title: "Técnico em Informática",
-          place: "ETEC Prof. José Sant'Anna de Castro, Cruzeiro",
+          place: "ETEC Prof. José Sant'Ana de Castro, Cruzeiro",
           info: "2016 a 2018",
         },
         {
@@ -1369,7 +1370,6 @@
           period: "2024",
           role: "BIG DATA: Transforme decisões em vantagens competitivas",
           company: "Palestra na Fundação Getúlio Vargas",
-          desc: "Sobre o mercado de trabalho e decisões de carreira.",
         },
       ];
 
@@ -1380,7 +1380,7 @@
       const timelineItem = (e) => `
         <li>
           <p class="period">${e.period}</p>
-          <div><h3>${e.role}</h3><p class="sub">${e.company}</p><p>${e.desc}</p></div>
+          <div><h3>${e.role}</h3><p class="sub">${e.company}</p>${e.desc ? `<p>${e.desc}</p>` : ""}</div>
         </li>`;
 
       $("timeline").innerHTML = EXPERIENCE.map(timelineItem).join("");
